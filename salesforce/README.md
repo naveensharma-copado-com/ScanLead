@@ -18,9 +18,9 @@ What's inside (`force-app/main/default`):
 
 1. Sign in at [render.com](https://render.com) with GitHub.
 2. **New > Blueprint**, pick this repo and the branch with `render.yaml`. Render builds the Dockerfile.
-3. When it's live, note the URL (for example `https://my-llm.onrender.com`) and, under
+3. When it's live, note the URL (for example `https://your-model-host.example.com`) and, under
    **Environment**, the generated `MYLLM_API_KEY`.
-4. Check it: `curl https://my-llm.onrender.com/health`
+4. Check it: `curl https://your-model-host.example.com/health`
 
 Free Render instances sleep after 15 minutes idle, so the first prompt after a break can take about a minute.
 
@@ -34,7 +34,7 @@ Remove a key to cut that org off.
 ```bash
 npm install -g @salesforce/cli
 cd salesforce
-# If your model URL isn't https://my-llm.onrender.com, edit namedCredentials/MyLLM first.
+# If your model URL isn't https://your-model-host.example.com, edit namedCredentials/MyLLM first.
 sf org login web --alias myorg
 sf project deploy start --target-org myorg --test-level RunSpecifiedTests --tests MyLLMControllerTest
 sf org assign permset --name My_LLM_User --target-org myorg
@@ -63,7 +63,7 @@ The key is a secret, so it's never in the code or the package.
 1. Setup > **Named Credentials** > **External Credentials** tab > **My LLM**.
 2. Under **Principals**, edit **MyLLMPrincipal** > **Add** an authentication parameter:
    name `ApiKey`, value = the org's API key. Save.
-3. If the model isn't at `https://my-llm.onrender.com`: Named Credentials tab > **My LLM** > Edit > URL.
+3. If the model isn't at `https://your-model-host.example.com`: Named Credentials tab > **My LLM** > Edit > URL.
 4. Setup > **Permission Sets** > **My LLM User** > Manage Assignments > add the users.
 
 ## Step 4. Use it
