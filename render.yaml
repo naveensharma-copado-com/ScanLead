@@ -1,0 +1,13 @@
+# One-click hosting on Render: https://render.com/deploy
+# Render builds the Dockerfile and gives the model a public https URL.
+services:
+  - type: web
+    name: my-llm
+    runtime: docker
+    plan: free            # free instances sleep after 15 min idle; first call then takes ~1 min
+    healthCheckPath: /health
+    envVars:
+      - key: MYLLM_API_KEY
+        generateValue: true   # Render creates a random secret; copy it into Salesforce
+      - key: MYLLM_MAX_TOKENS
+        value: "500"

@@ -1,0 +1,49 @@
+<template>
+    <lightning-card title={cardTitle} icon-name="utility:einstein">
+        <div class="slds-p-horizontal_small">
+            <div class="chat-log slds-scrollable_y" lwc:ref="log">
+                <template lwc:if={isEmpty}>
+                    <p class="slds-text-color_weak slds-p-around_small">
+                        Type some text and My LLM will continue it.
+                    </p>
+                </template>
+                <template for:each={messages} for:item="m">
+                    <div key={m.id} class={m.cssClass}>
+                        <div class="slds-text-title slds-m-bottom_xx-small">{m.author}</div>
+                        <div class="bubble-text">{m.text}</div>
+                    </div>
+                </template>
+                <template lwc:if={isLoading}>
+                    <div class="slds-is-relative slds-p-around_medium">
+                        <lightning-spinner alternative-text="Generating" size="small"></lightning-spinner>
+                    </div>
+                </template>
+            </div>
+            <lightning-textarea
+                label="Prompt"
+                variant="label-hidden"
+                placeholder="ROMEO:"
+                value={prompt}
+                onchange={handlePromptChange}
+                onkeydown={handleKeyDown}
+                disabled={isLoading}>
+            </lightning-textarea>
+            <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-end slds-m-top_x-small">
+                <lightning-slider
+                    label="Creativity"
+                    min="0" max="1.5" step="0.1"
+                    value={temperature}
+                    onchange={handleTemperatureChange}
+                    size="small">
+                </lightning-slider>
+                <lightning-button
+                    variant="brand"
+                    label="Send"
+                    icon-name="utility:send"
+                    onclick={handleSend}
+                    disabled={isSendDisabled}>
+                </lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+</template>

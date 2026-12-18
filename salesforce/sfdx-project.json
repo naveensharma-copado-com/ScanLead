@@ -1,0 +1,15 @@
+{
+  "packageDirectories": [
+    {
+      "path": "force-app",
+      "default": true,
+      "package": "My LLM",
+      "versionName": "My LLM 1.0",
+      "versionNumber": "1.0.0.NEXT",
+      "versionDescription": "Chat component, Apex, Named Credential and Flow/Agentforce action for My LLM."
+    }
+  ],
+  "name": "my-llm-salesforce",
+  "namespace": "",
+  "sourceApiVersion": "62.0"
+}
