@@ -10,6 +10,8 @@ Environment variables:
     MYLLM_CHECKPOINT   path to the trained checkpoint (default: checkpoints/model.pt,
                        falling back to the bundled checkpoints/demo.pt)
     MYLLM_API_KEY      if set, HTTP clients must send "Authorization: Bearer <key>"
+    MYLLM_API_KEYS     optional comma-separated list of extra keys, e.g. one per
+                       customer or Salesforce org, so each can be revoked on its own
     MYLLM_MAX_TOKENS   hard cap on tokens per request (default: 1000)
 
 Author: Naveen Sharma (https://www.linkedin.com/in/naveen-sharma-6b5443164/)
@@ -33,14 +35,17 @@ if not _default_ckpt.exists():
     _default_ckpt = HERE / "checkpoints" / "demo.pt"  # small pre-trained demo shipped with the repo
 CHECKPOINT = os.environ.get("MYLLM_CHECKPOINT", str(_default_ckpt))
 MAX_TOKENS_CAP = int(os.environ.get("MYLLM_MAX_TOKENS", "1000"))
-API_KEY = os.environ.get("MYLLM_API_KEY")
+API_KEYS = [k.strip() for k in
+            [os.environ.get("MYLLM_API_KEY", "")] + os.environ.get("MYLLM_API_KEYS", "").split(",")
+            if k.strip()]
+API_KEY = bool(API_KEYS)  # True when auth is required
 
 llm = LocalLLM(CHECKPOINT)
 
 server = MCPServer(
     name="my-llm",
     title="My LLM",
-    version="0.1.0",
+    version="0.2.0",
     instructions=(
         "This server hosts a small custom language model trained from scratch. "
         "Use the `generate` tool to continue a piece of text in the style of its training data."
@@ -109,7 +114,11 @@ async def rest_generate(request: Request) -> JSONResponse:
 
 def _authorized(request: Request) -> bool:
     header = request.headers.get("authorization", "")
-    return header.startswith("Bearer ") and secrets.compare_digest(header[7:], API_KEY or "")
+    if not header.startswith("Bearer "):
+        return False
+    given = header[7:].encode()
+    # Check every key (no early exit) so timing doesn't reveal which one matched.
+    return any([secrets.compare_digest(given, k.encode()) for k in API_KEYS])
 
 
 class BearerAuth:
@@ -140,7 +149,7 @@ def main():
     import uvicorn
     app = server.streamable_http_app(host=args.host, stateless_http=True)
     if not API_KEY:
-        print("WARNING: MYLLM_API_KEY is not set, so anyone who can reach this port can use the model.")
+        print("WARNING: MYLLM_API_KEY / MYLLM_API_KEYS are not set, so anyone who can reach this port can use the model.")
     uvicorn.run(BearerAuth(app), host=args.host, port=args.port)
 
 

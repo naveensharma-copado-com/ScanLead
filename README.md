@@ -93,7 +93,15 @@ Deploy that container to any host (Render, Railway, Fly.io, Google Cloud Run, a 
 }
 ```
 
-Leave `MYLLM_API_KEY` unset only if you want the model fully public. `MYLLM_MAX_TOKENS` (default 1000) caps tokens per request.
+Leave `MYLLM_API_KEY` unset only if you want the model fully public. To give several people or orgs their own revocable keys, list them in `MYLLM_API_KEYS` (comma-separated). `MYLLM_MAX_TOKENS` (default 1000) caps tokens per request.
+
+### Host it on Render in one click
+
+`render.yaml` is a Render Blueprint: Render > New > Blueprint > pick this repo. It generates `MYLLM_API_KEY` for you.
+
+### Salesforce
+
+See [`salesforce/README.md`](salesforce/README.md): a chat component, Apex, and a Flow/Agentforce action that any org can install.
 
 ### REST API (no MCP)
 
