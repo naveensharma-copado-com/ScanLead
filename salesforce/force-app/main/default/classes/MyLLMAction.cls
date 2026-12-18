@@ -6,7 +6,7 @@ public with sharing class MyLLMAction {
     public class Request {
         @InvocableVariable(label='Prompt' description='Text for My LLM to continue' required=true)
         public String prompt;
-        @InvocableVariable(label='Max new tokens' description='How much text to generate (default 200)')
+        @InvocableVariable(label='Max new tokens' description='How much text to generate (default 60)')
         public Integer maxNewTokens;
         @InvocableVariable(label='Temperature' description='0 is predictable, up to 2 is creative (default 0.8)')
         public Decimal temperature;

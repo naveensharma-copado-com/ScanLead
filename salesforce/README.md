@@ -12,6 +12,7 @@ What's inside (`force-app/main/default`):
 | `classes/MyLLMController` | Apex that calls `POST /v1/generate` |
 | `classes/MyLLMAction` | Invocable action for Flow and Agentforce |
 | `lwc/myLlmChat` | The chat box (App, Home, Record pages, Utility Bar, Tab) |
+| `flexipages/My_LLM` + `tabs/My_LLM` | A ready-made **My LLM** tab with the chat on it |
 | `permissionsets/My_LLM_User` | Gives users access to the Apex and the API key |
 
 ## Step 1. Host the model (once, by the model owner)
@@ -68,6 +69,7 @@ The key is a secret, so it's never in the code or the package.
 
 ## Step 4. Use it
 
+- **My LLM tab:** open the App Launcher and search for **My LLM**. The chat is already on it.
 - **Chat box:** open any Home, App or Record page > Edit Page > drag **My LLM Chat** onto it > Save and activate.
   Or add it to an app's Utility Bar (Setup > App Manager > Edit > Utility Items).
 - **Flow:** add an Action element > category **My LLM** > **Generate with My LLM**.
@@ -80,5 +82,5 @@ The key is a secret, so it's never in the code or the package.
 |---|---|
 | `My LLM rejected the API key` | The `ApiKey` in step 3 doesn't match a key on Render |
 | `We couldn't access the credential(s)` | Assign the **My LLM User** permission set |
-| `Could not reach My LLM: Read timed out` | The free host was asleep; send again |
+| `Could not reach My LLM: Read timed out` | The free host was asleep, or the reply was too long for a small server. Send again, or lower **Max new tokens** on the component (default 60) |
 | `Unable to tunnel through proxy` / endpoint not found | Fix the URL on the **My LLM** Named Credential |

@@ -3,7 +3,7 @@ import generate from '@salesforce/apex/MyLLMController.generate';
 
 export default class MyLlmChat extends LightningElement {
     @api cardTitle = 'My LLM';
-    @api maxNewTokens = 200;
+    @api maxNewTokens = 60;
 
     prompt = '';
     temperature = 0.8;

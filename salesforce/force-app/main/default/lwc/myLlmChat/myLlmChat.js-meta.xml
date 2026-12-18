@@ -14,7 +14,7 @@
     <targetConfigs>
         <targetConfig targets="lightning__AppPage,lightning__HomePage,lightning__RecordPage,lightning__UtilityBar">
             <property name="cardTitle" type="String" default="My LLM" label="Title"/>
-            <property name="maxNewTokens" type="Integer" default="200" label="Max new tokens"/>
+            <property name="maxNewTokens" type="Integer" default="60" label="Max new tokens"/>
         </targetConfig>
     </targetConfigs>
 </LightningComponentBundle>

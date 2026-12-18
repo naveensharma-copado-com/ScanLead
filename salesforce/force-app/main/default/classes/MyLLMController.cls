@@ -4,7 +4,7 @@
  */
 public with sharing class MyLLMController {
 
-    public static final Integer DEFAULT_MAX_TOKENS = 200;
+    public static final Integer DEFAULT_MAX_TOKENS = 60;
 
     @AuraEnabled
     public static String generate(String prompt, Integer maxNewTokens, Decimal temperature) {
