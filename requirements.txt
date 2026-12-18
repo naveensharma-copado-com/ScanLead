@@ -1,0 +1,4 @@
+torch>=2.2
+mcp>=2.3,<3
+uvicorn>=0.30
+starlette>=0.40
